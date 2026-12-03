@@ -7,61 +7,54 @@
     <div class="navbar-brand">
       <div class="navbar-item">
         <img
-          src="/img/Vladzur.png"
+          src="/img/vladzur-logo-344.webp"
           alt="Vladzur logo"
+          width="271"
+          height="28"
         >
       </div>
       <a
         role="button"
         class="navbar-burger"
         aria-label="menu"
-        aria-expanded="false"
+        :aria-expanded="isMobile"
+        aria-controls="navbarBasicExample"
         data-target="navbarBasicExample"
+        :class="{ 'is-active': isMobile }"
         @click="isMobile = !isMobile"
-        :class="{'is-active': isMobile}"
       >
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
       </a>
     </div>
 
     <div
       id="navbarBasicExample"
       class="navbar-menu"
-      :class="{'is-active': isMobile}"
+      :class="{ 'is-active': isMobile }"
     >
       <div class="navbar-start">
         <router-link
           class="navbar-item"
           active-class="is-active"
           to="/"
-        >
-          Home
-        </router-link>
+          @click="isMobile = false"
+        >Home</router-link>
 
         <router-link
           class="navbar-item"
           active-class="is-active"
           to="/music"
-        >
-          Music
-        </router-link>
+          @click="isMobile = false"
+        >Music</router-link>
       </div>
     </div>
   </nav>
 </template>
 
-<script>
-import { ref } from "vue";
+<script setup lang="ts">
+import { ref } from 'vue';
 
-export default {
-  setup() {
-    const isMobile = ref(false);
-
-    return {
-      isMobile
-    }
-  },
-}
+const isMobile = ref(false);
 </script>

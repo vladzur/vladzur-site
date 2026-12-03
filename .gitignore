@@ -24,3 +24,10 @@ pnpm-debug.log*
 
 # firebase
 .firebase
+
+# local install cache
+.npm-cache/
+
+# artefactos locales de verificación
+.screenshots/
+.tmp/

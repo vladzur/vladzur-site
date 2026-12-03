@@ -1,3 +1,33 @@
 @charset "utf-8";
 
-@import "../../../node_modules/bulma/bulma.sass";
+@use "bulma/sass/utilities";
+@use "bulma/sass/utilities/initial-variables" as iv;
+@use "bulma/sass/themes/light" as light;
+@use "bulma/sass/themes/setup" as setup;
+@use "bulma/sass/base";
+@use "bulma/sass/layout/container";
+@use "bulma/sass/elements/title";
+@use "bulma/sass/elements/image";
+@use "bulma/sass/elements/content";
+@use "bulma/sass/components/navbar";
+@use "bulma/sass/components/card";
+@use "bulma/sass/grid/columns";
+@use "bulma/sass/layout/hero";
+@use "bulma/sass/layout/media";
+@use "bulma/sass/layout/section";
+
+/* Solo el tema claro: evita generar los temas oscuro y de sistema. */
+#{iv.$variables-host} {
+  @include light.light-theme;
+  @include setup.setup-theme;
+}
+
+.is-clickable {
+  cursor: pointer;
+}
+
+/* Mantiene visible el enlace activo del menú, como en el diseño original. */
+.navbar.is-dark .navbar-item.is-active {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
