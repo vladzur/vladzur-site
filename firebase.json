@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "vladzursite",
     "public": "dist",
     "cleanUrls": true,
     "trailingSlash": false,
