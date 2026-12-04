@@ -1,19 +1,14 @@
 <template>
-  <nav-menu/>
+  <nav-menu />
   <section>
     <router-view />
   </section>
 </template>
-<script>
-import { defineComponent } from 'vue';
+
+<script setup lang="ts">
 import NavMenu from '@/components/NavMenu.vue';
-
-export default defineComponent({
-  components: { NavMenu },
-
-});
 </script>
 
 <style lang="scss">
-@import "@/assets/scss/app.scss";
+@use "./assets/scss/app.scss";
 </style>
