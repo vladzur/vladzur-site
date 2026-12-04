@@ -105,7 +105,7 @@ npm run build
 npx --yes firebase-tools@15.26.0 deploy --only hosting
 ```
 
-`firebase.json` usa `cleanUrls` para servir `/music` desde `music.html`, reescribe las rutas desconocidas a `/index.html` y aplica estas cabeceras:
+`firebase.json` usa `cleanUrls` para servir `/music` desde `music.html` y aplica estas cabeceras. Al no existir un rewrite catch-all, las rutas desconocidas y los assets inexistentes devuelven 404:
 
 - HTML: `Cache-Control: no-cache`
 - `/assets/**` y `/img/**`: `public, max-age=31536000, immutable`
