@@ -31,3 +31,6 @@ pnpm-debug.log*
 # artefactos locales de verificación
 .screenshots/
 .tmp/
+
+# firebase debug logs
+firebase-debug.log
